@@ -7,8 +7,9 @@ body{background:radial-gradient(circle at 1px 1px,#ead6d8 1px,transparent 1.4px)
 main{padding-top:1rem}header{display:grid;grid-template-columns:minmax(0,1fr) clamp(66px,23vw,132px);align-items:center;gap:.3rem;background:#ffe3ec;border:1px solid #edbfd2;border-radius:1.4rem;padding:.5rem clamp(.65rem,3vw,1.35rem);margin-bottom:.9rem;box-shadow:0 4px 0 #efcbd9}
 header h1{font-size:clamp(1.24rem,5.1vw,2.25rem);margin:.28rem 0 .2rem;letter-spacing:-.045em}header p,.muted,.note,#summary{color:#64465e}header p{font-size:clamp(.75rem,2.9vw,.95rem);margin:.2rem 0}.eyebrow{display:inline-block;background:#fff4bd;color:#664335;font-weight:800;letter-spacing:.06em;border-radius:1rem;padding:.1rem .55rem;font-size:.68rem}.mascot{width:100%;height:auto;display:block;overflow:visible;transform-origin:50% 84%}.mascot.pop{animation:sticker-pop .42s ease-out}@keyframes sticker-pop{0%,100%{transform:rotate(0deg) scale(1)}35%{transform:rotate(-7deg) scale(1.12)}65%{transform:rotate(5deg) scale(.99)}}@media(prefers-reduced-motion:reduce){.mascot.pop{animation:none}}
 .panel{background:#fffdfa;box-shadow:0 3px 0 #eddbdf}.panel[aria-label="選んだ日の記録"]{background:#f5eaff;border-color:#e4ccef}.toolbar button{background:#eadcff;border-color:#e0cfee;color:#603883}.week span{color:#694b68}.week span:first-child{color:#a42c66}.week span:last-child{color:#55519b}.day{background:#fffaf4}.day.filled{color:#7c214e;border-color:#eebbd2}.day.filled em{font-weight:800}.day[aria-pressed=true]{box-shadow:inset 0 0 0 2px #924287}.day:disabled{background:#f2ecec;color:#766773}.controls #add{box-shadow:0 3px 0 #782049}.controls #add:active{box-shadow:none;transform:translateY(2px)}button:focus-visible{outline-color:#713cc4}
+.day{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.day:not(:disabled):active{box-shadow:inset 0 0 0 2px #924287;background:#fce0ed}#undo{color:#7c214e;font-size:.82rem}
 </style></head><body><main>
-<header><div><span class="eyebrow">おなか日記</span><h1>うんちカレンダー</h1><p>出た日を選んで「＋1回」。</p></div>
+<header><div><span class="eyebrow">おなか日記</span><h1>うんちカレンダー</h1><p>日付をタップで＋1回。長押しでその日を0回に。</p></div>
 <svg class="mascot" viewBox="0 0 128 102" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
 <ellipse cx="67" cy="90" rx="35" ry="6" fill="#edbdd3"/>
 <path d="M17 25l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffce60"/><circle cx="29" cy="62" r="3" fill="#e88db7"/><path d="M109 17l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#b391eb"/><path d="M107 52l7-3m-5 10h8" fill="none" stroke="#c275b2" stroke-width="3" stroke-linecap="round"/>
@@ -16,10 +17,10 @@ header h1{font-size:clamp(1.24rem,5.1vw,2.25rem);margin:.28rem 0 .2rem;letter-sp
 <path d="M40 70q14 4 25 2m-18-24q10 4 18 2" fill="none" stroke="#a35b47" stroke-width="3" stroke-linecap="round"/><path d="M72 48c-1-4-4-6-9-7" fill="none" stroke="#eab28a" stroke-width="3" stroke-linecap="round"/>
 <ellipse cx="52" cy="75" rx="5" ry="3" fill="#f49bb0"/><ellipse cx="86" cy="75" rx="5" ry="3" fill="#f49bb0"/><circle cx="59" cy="69" r="2.4" fill="#432833"/><circle cx="78" cy="69" r="2.4" fill="#432833"/><path d="M64 75q5 6 10 0" stroke="#432833" stroke-width="2.2" fill="none" stroke-linecap="round"/>
 </svg></header>
-<section class="panel" aria-label="日付を選ぶ"><div class="toolbar"><button id="prev" aria-label="前の月">‹</button><h2 id="month"></h2><button id="next" aria-label="次の月">›</button></div>
+<section class="panel" aria-label="日付で記録する"><div class="toolbar"><button id="prev" aria-label="前の月">‹</button><h2 id="month"></h2><button id="next" aria-label="次の月">›</button></div>
 <div class="week" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
 <div id="grid" class="grid"></div><p id="summary"></p></section>
-<section class="panel" aria-label="選んだ日の記録"><div class="record"><div><div id="selectedLabel"></div><div id="count" class="muted"></div></div><div class="controls"><button id="minus">−1回</button><button id="add">＋1回</button></div></div><div class="under"><button id="today">今日に戻る</button><span class="note">下線は今日、色がついた日は記録あり。</span></div></section>
+<section class="panel" aria-label="選んだ日の記録"><div class="record"><div><div id="selectedLabel"></div><div id="count" class="muted"></div></div><button id="undo" hidden>リセットを元に戻す</button></div><div class="under"><button id="today">今日に戻る</button><span class="note">下線は今日、色がついた日は記録あり。キーボードではDeleteでリセット。</span></div></section>
 <p class="note">記録はこのブラウザにだけ保存されます。別の端末には同期されません。ブラウザのデータを消すと記録も消えます。</p><p id="error" role="alert" hidden></p><div class="sr" id="announce" role="status"></div></main>
 <script>
 'use strict';
@@ -29,7 +30,7 @@ const pad=n=>String(n).padStart(2,'0');
 const dateKey=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
 const todayKey=()=>{const t=new Date();return dateKey(t.getFullYear(),t.getMonth(),t.getDate())};
 let selected=todayKey(),view=new Date();view=new Date(view.getFullYear(),view.getMonth(),1);
-let records={};
+let records={},undo=null;
 function read(){const value=JSON.parse(localStorage.getItem(key)||'{}');return Object.fromEntries(Object.entries(value&&typeof value==='object'?value:{}).filter(([k,v])=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&Number.isSafeInteger(v)&&v>0))}
 function warn(message){$('error').textContent=message;$('error').hidden=!message}
 try{records=read()}catch{warn('ブラウザの設定により、保存済みの記録を読み込めません。')}
@@ -44,17 +45,50 @@ function render(focusKey){
   const k=dateKey(y,m,d),n=records[k]||0,b=document.createElement('button'),number=document.createElement('strong'),count=document.createElement('em');
   number.textContent=d;count.textContent=n?n+'回':'';b.className='day'+(n?' filled':'');b.disabled=k>today;b.dataset.date=k;
   b.setAttribute('aria-label',fmt(k)+(n?'、'+n+'回':''));b.setAttribute('aria-pressed',String(k===selected));if(k===today)b.setAttribute('aria-current','date');
-  b.append(number,count);b.onclick=()=>{selected=k;render(k)};frag.append(b);if(n){days++;total+=n}
+  b.append(number,count);if(!b.disabled)bindDay(b,k);frag.append(b);if(n){days++;total+=n}
  }
  $('grid').replaceChildren(frag);$('summary').textContent='今月の記録：'+days+'日・'+total+'回';
- const n=records[selected]||0;$('selectedLabel').textContent=fmt(selected)+(selected===today?'（今日）':'');$('count').textContent=n?n+'回記録済み':'まだ記録なし';$('minus').disabled=!n;
+ const n=records[selected]||0;$('selectedLabel').textContent=fmt(selected)+(selected===today?'（今日）':'');$('count').textContent=n?n+'回記録済み':'まだ記録なし';$('undo').hidden=!undo;
  if(focusKey)$('grid').querySelector('[data-date="'+focusKey+'"]')?.focus();
 }
 function move(delta){const y=view.getFullYear(),m=view.getMonth();view=new Date(y,m+delta,1);const t=todayKey(),first=dateKey(view.getFullYear(),view.getMonth(),1);selected=t.startsWith(first.slice(0,7))?t:first;render()}
-function adjust(delta){
- if(selected>todayKey())return;
- try{const next=read(),n=Math.max(0,(next[selected]||0)+delta);if(n)next[selected]=n;else delete next[selected];localStorage.setItem(key,JSON.stringify(next));records=next;warn('');render();$('announce').textContent=fmt(selected)+'の記録：'+n+'回';if(delta>0){const mascot=document.querySelector('.mascot');mascot.classList.remove('pop');requestAnimationFrame(()=>requestAnimationFrame(()=>mascot.classList.add('pop')))}}catch{warn('保存できませんでした。ブラウザでサイトのデータ保存が許可されているか確認してください。')}
+function bindDay(button,k){
+ let press=null,skipClick=false;
+ button.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  skipClick=false;press={id:e.pointerId,x:e.clientX,y:e.clientY,at:performance.now(),moved:false};
+  button.setPointerCapture(e.pointerId);
+ };
+ const moved=e=>Math.hypot(e.clientX-press.x,e.clientY-press.y)>10;
+ button.onpointermove=e=>{if(press?.id===e.pointerId&&moved(e))press.moved=true};
+ button.onpointercancel=()=>{press=null;skipClick=true};
+ button.onpointerup=e=>{
+  if(press?.id!==e.pointerId)return;
+  const cancelled=press.moved||moved(e),long=performance.now()-press.at>=600;
+  press=null;skipClick=cancelled||long;
+  if(long&&!cancelled)change(k,'reset');
+ };
+ button.oncontextmenu=e=>e.preventDefault();
+ button.onclick=e=>{if(!skipClick||e.detail===0)change(k,'add');skipClick=false};
+ button.onkeydown=e=>{if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();if(!e.repeat)change(k,'reset')}};
+}
+function change(k,action){
+ if(k>todayKey())return;
+ try{
+  const next=read(),before=next[k]||0;
+  if(action==='undo'&&(!undo||undo.date!==k||before!==0)){undo=null;records=next;render();return}
+  const n=action==='add'?before+1:action==='undo'?undo.count:0;
+  if(!Number.isSafeInteger(n))return;
+  if(n!==before){
+   if(n)next[k]=n;else delete next[k];
+   localStorage.setItem(key,JSON.stringify(next));
+  }
+  if(action==='reset'){if(before)undo={date:k,count:before}}else undo=null;
+  if(action==='undo'){const [y,m]=k.split('-').map(Number);view=new Date(y,m-1,1)}
+  selected=k;records=next;warn('');render(k);$('announce').textContent=fmt(k)+'の記録：'+n+'回';
+  if(action==='add'){const mascot=document.querySelector('.mascot');mascot.classList.remove('pop');requestAnimationFrame(()=>requestAnimationFrame(()=>mascot.classList.add('pop')))}
+ }catch{warn('保存できませんでした。ブラウザでサイトのデータ保存が許可されているか確認してください。')}
 }
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('today').onclick=()=>{selected=todayKey();const [y,m]=selected.split('-').map(Number);view=new Date(y,m-1,1);render(selected)};
-$('add').onclick=()=>adjust(1);$('minus').onclick=()=>adjust(-1);addEventListener('storage',event=>{if(event.key===key||event.key===null){try{records=read();render()}catch{}}});render();
+$('undo').onclick=()=>{if(undo)change(undo.date,'undo')};addEventListener('storage',event=>{if(event.key===key||event.key===null){try{records=read();render()}catch{}}});render();
 </script></body></html>
